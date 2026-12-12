@@ -7,3 +7,5 @@ dist
 backend/data
 data
 *.log
+*.tsbuildinfo
+next-env.d.ts
