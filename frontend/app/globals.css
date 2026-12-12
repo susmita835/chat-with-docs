@@ -1,0 +1,23 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { height: 100%; }
+body {
+  @apply bg-ink-50 text-ink-900 antialiased;
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(20,184,166,.15), transparent 60%),
+    radial-gradient(700px 400px at -10% 110%, rgba(245,158,11,.07), transparent 60%);
+  background-attachment: fixed;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { @apply bg-ink-200 rounded-full; }
+
+@layer components {
+  .card { @apply bg-white/80 backdrop-blur border border-ink-100 rounded-2xl shadow-[0_1px_2px_rgba(15,27,29,.04),0_8px_30px_rgba(15,27,29,.05)]; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-sm active:scale-[.98]; }
+  .btn-ghost { @apply btn text-ink-600 hover:bg-ink-100; }
+  .input { @apply w-full rounded-xl border border-ink-200 bg-white px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-4 focus:ring-brand-100; }
+}
