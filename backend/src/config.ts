@@ -21,7 +21,7 @@ export type Provider = "gemini" | "groq" | "anthropic" | "none";
 export const PROVIDER: Provider = (process.env.LLM_PROVIDER as Provider) ||
   (GEMINI_API_KEY ? "gemini" : GROQ_API_KEY ? "groq" : ANTHROPIC_API_KEY ? "anthropic" : "none");
 export const MODEL = process.env.LLM_MODEL || process.env.CLAUDE_MODEL ||
-  { gemini: "gemini-2.5-flash", groq: "llama-3.3-70b-versatile", anthropic: "claude-sonnet-5-5", none: "" }[PROVIDER];
+  { gemini: "gemini-flash-latest", groq: "llama-3.3-70b-versatile", anthropic: "claude-sonnet-5-5", none: "" }[PROVIDER];
 export const COOKIE_SECURE = process.env.COOKIE_SECURE === "true";
 
 function loadSecret(): string {

@@ -130,7 +130,7 @@ export function verifyAnswer(raw: string, hits: Hit[]): Answer {
     for (const q of c.quotes) {
       if (typeof q !== "string") continue;
       const nq = norm(q);
-      if (nq.length >= 8 && hay.includes(nq)) {
+      if (nq.length >= 6 && hay.includes(nq)) {
         const k = Number(c.source);
         verified.set(k, [...(verified.get(k) ?? []), q.trim()]);
       }

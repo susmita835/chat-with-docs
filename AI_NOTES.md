@@ -8,4 +8,6 @@ Tool: Claude Code, working under [CLAUDE.md](CLAUDE.md). Main prompt: the take-h
 
 **Second catch:** the test script used a `test/*.test.ts` glob, which Windows `cmd` doesn't expand, so `npm test` found nothing. Seen when running it; fixed by listing the files.
 
+**Verifier rejected correct table answers.** The citation checker required a quote of at least 8 characters after normalisation. I wrote that threshold to block trivial fragments and never tried it on a real table row. With the Gemini model, "What does the Pro plan cost?" returned the correct answer `$49` with the exact quote `Pro | $49 | 25`, which normalises to 7 characters, so the server refused a correct answer. Caught by running the full answer path against a document with a pricing table and printing the raw model output, which showed the model was right and my check was wrong. Fix: minimum 6 characters, plus a regression test for short table rows (and one proving a bare `$49` still does not verify).
+
 > Replace or add to this with your own examples from your demo session if you hit others.
